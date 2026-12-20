@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>氣場日報：今天的你是哪一型？</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f1fb;--fg:#1b1736;--mut:#6d6890;--card:#fff;--line:#e0daf3;--ac:#6a4cff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14112b;--fg:#f1eeff;--mut:#9d97c4;--card:#201b42;--line:#322b5e;--ac:#9a86ff}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+header b{font-size:20px;letter-spacing:.04em}
+#sk{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:14px}
+main{flex:1;padding:6px 18px 90px}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:14px;padding:8px;border-radius:10px}
+nav button.on{color:var(--ac);font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:18px 0 8px}
+p.s{color:var(--mut);margin-bottom:16px}
+input{width:100%;font:inherit;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:12px}
+input:focus{outline:2px solid var(--ac);border-color:transparent}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:700;background:var(--ac);color:#fff}
+.btn.g{background:var(--card);color:var(--fg);border:1px solid var(--line);margin-top:10px}
+.opt{display:block;width:100%;text-align:left;font:inherit;padding:16px;margin-bottom:10px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)}
+.opt:active{border-color:var(--ac);transform:scale(.98)}
+.prog{height:6px;background:var(--line);border-radius:9px;margin:10px 0 18px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ac);transition:width .25s}
+.card{position:relative;overflow:hidden;border-radius:26px;padding:24px 22px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.card .orb{position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;top:-80px;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 70%)}
+.card>*{position:relative}
+.card .d{font-size:13px;opacity:.85}
+.card .em{font-size:64px;line-height:1.1;margin:10px 0 2px}
+.card h2{font-size:30px;line-height:1.2}
+.card .ln{margin:8px 0 16px;opacity:.95}
+.bar{display:flex;align-items:center;gap:10px;font-size:14px;margin:6px 0}
+.bar span{width:58px}
+.bar div{flex:1;height:8px;background:rgba(255,255,255,.28);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:9px}
+.bar em{width:26px;font-style:normal;text-align:right}
+.ms{margin-top:14px;background:rgba(0,0,0,.2);border-radius:14px;padding:10px 12px;font-size:14px}
+.ft{margin-top:12px;font-size:12px;opacity:.8;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 4px;text-align:center;font-size:12px}
+.cell b{display:block;font-size:30px;line-height:1.3}
+.cell.off{opacity:.45}
+.big{font-size:72px;font-weight:800;line-height:1.1}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Iansui&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf5;--fg:#1d1d1f;--mut:#6b6b73;--card:#fff;--line:#1d1d1f;--ac:#2b50ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c1c22;--fg:#f4f2ea;--mut:#a3a3ad;--card:#2a2a33;--line:#f4f2ea;--ac:#7f9bff}}
+body{font-family:"Iansui",-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background-color:var(--bg);background-image:repeating-linear-gradient(transparent 0 31px,rgba(70,100,255,.14) 31px 32px)}
+header b{font-size:24px;letter-spacing:0;display:inline-block;transform:rotate(-2deg);background:#ffe45c;color:#1d1d1f;padding:0 10px;border:2px solid #1d1d1f}
+#sk{border:2px solid var(--line);border-radius:8px;font-weight:700}
+.btn{border-radius:10px;border:2px solid var(--line);box-shadow:3px 3px 0 var(--line);background:var(--ac);color:#fff}
+.btn.g{background:var(--card);color:var(--fg)}
+.btn:active,.opt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.opt,input,.cell{border:2px solid var(--line);border-radius:10px}
+.opt{box-shadow:3px 3px 0 var(--line)}
+.opt:active{border-color:var(--line)}
+.prog{background:transparent;border:2px solid var(--line);border-radius:6px;height:14px}
+.prog i{background:#ffe45c;border-right:2px solid var(--line)}
+.card{color:#1d1d1f;text-shadow:none;border:2.5px solid #1d1d1f;border-radius:14px;box-shadow:5px 5px 0 #1d1d1f;transform:rotate(-.8deg)}
+.card .orb{display:none}
+.bar div{background:rgba(255,255,255,.65);border:2px solid #1d1d1f;height:12px;border-radius:0}
+.bar i{background:#1d1d1f;border-radius:0}
+.ms{background:#fff;border:2px dashed #1d1d1f;border-radius:10px}
+.ft{opacity:.65}
+.cell.off{border-style:dashed;opacity:.5}
+nav{background:var(--bg);border-top:2px solid var(--line)}
+nav button.on{color:#1d1d1f;background:#ffe45c}
+</style>
+<style>
+:root{--bg:#fff;--fg:#262626;--mut:#737373;--card:#fff;--line:#dbdbdb;--ac:#0095f6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--fg:#f5f5f5;--mut:#a8a8a8;--card:#121212;--line:#363636;--ac:#0095f6}}
+body{font-family:-apple-system,"SF Pro Text","PingFang TC","Noto Sans TC",sans-serif;background:var(--bg)}
+header{border-bottom:1px solid var(--line);padding:10px 16px}
+header b{transform:none;background:none;border:0;padding:0;color:var(--fg);font:700 24px/1 "Iansui",-apple-system,sans-serif}
+#sk{border:1px solid var(--line);border-radius:99px;font-weight:600}
+.btn{border:0;box-shadow:none;border-radius:8px;background:var(--ac);color:#fff}
+.btn.g{background:var(--line);color:var(--fg)}
+.btn:active,.opt:active{transform:none;box-shadow:none;opacity:.7}
+.opt,input,.cell{border:1px solid var(--line);border-radius:12px}
+.opt{box-shadow:none}
+input{background:var(--card)}
+.card{border:0;box-shadow:none;transform:none;border-radius:12px}
+.post{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.post .card{border-radius:0;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:center}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px}
+.av{width:40px;height:40px;border-radius:50%;padding:2.5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.av i{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:var(--bg);border:2px solid var(--bg);font-style:normal;font-weight:700;color:var(--fg)}
+.cap{padding:10px 12px;font-size:14px}
+.seg{display:flex;gap:4px;margin:8px 0 18px}
+.seg i{flex:1;height:3px;border-radius:2px;background:var(--line)}
+.seg i.on{background:var(--fg)}
+.grid{gap:3px}
+.cell{aspect-ratio:1;border-radius:0;border:0;background:var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--fg)}
+.cell.off{border:0;opacity:.45}
+nav{border-top:1px solid var(--line)}
+nav button{font-size:22px;line-height:1.2}
+nav button small{display:block;font-size:11px}
+nav button.on{background:none;color:var(--fg);font-weight:400}
+nav button:not(.on){opacity:.5}
+</style>
+</head>
+<body>
+<div id="app">
+<header><b>氣場日報</b><span id="sk"></span></header>
+<main id="v"></main>
+<nav><button data-t="today">🏠<small>今日</small></button><button data-t="pair">💞<small>配對</small></button><button data-t="dex">🗂<small>圖鑑</small></button></nav>
+</div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const H=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const R=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ld=()=>{try{return JSON.parse(localStorage.getItem('aura1'))||{}}catch(e){return{}}};
+const sv=()=>{try{localStorage.setItem('aura1',JSON.stringify(D))}catch(e){}};
+let D=ld();D.col=D.col||[];D.streak=D.streak||0;
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const today=key(new Date());
+const yd=new Date();yd.setDate(yd.getDate()-1);const yest=key(yd);
+const AX=['活力','佛系','社交','專注'];
+const AR=[
+['電量爆表型','⚡','今天的你像剛充滿電，講話速度自動 1.25 倍。'],
+['衝刺小馬達','🐎','停不下來，連下課十分鐘都想跑一圈。'],
+['午休後復活型','🔋','早上先別吵我，下午才是我的主場。'],
+['慢活貓咪型','🐈','不急不急，曬太陽也是重要行程。'],
+['珍奶續命型','🧋','只要有一杯半糖少冰，什麼都能撐過去。'],
+['雲朵漂浮型','☁️','腦袋放空中，靈感會自己飄過來。'],
+['全場氣氛王','🎤','你一開口，整個教室都醒了。'],
+['已讀秒回達人','💬','今天的你是朋友心中最可靠的那個人。'],
+['揪團發起人','📣','「這週末誰要出來？」今天由你開場。'],
+['筆記魔法師','📝','重點一抓就中，連老師都想借你的筆記。'],
+['深夜靈感型','🌙','越晚越清醒，但今天請早點睡。'],
+['目標鎖定型','🎯','選定一件事就做到底，今天效率特別高。']];
+const CL=[['蜜桃橘',20],['檸檬黃',48],['薄荷綠',150],['天空藍',200],['葡萄紫',270],['櫻花粉',330]];
+const MS=['跟一個很少聊天的朋友說聲嗨','喝足 1000ml 的水','整理書包，找回失蹤的東西','稱讚一個人，而且要說得具體','睡前 10 分鐘不滑手機','完成一件拖了三天的小事','出門散步 10 分鐘','寫下今天一件開心的事'];
+const Q=[
+['早上鬧鐘響了，你會？',[['立刻彈起來',0],['再五分鐘…再五分鐘',1],['先回訊息',2],['先想今天的行程',3]]],
+['午餐時間你最想？',[['衝去操場',0],['找個角落發呆',1],['跟朋友聊天',2],['邊吃邊複習',3]]],
+['你手機裡最多的是？',[['運動和遊戲',0],['音樂歌單',1],['未讀訊息',2],['筆記截圖',3]]],
+['放學後的計畫？',[['打球跑步',0],['回家躺平',1],['約人去玩',2],['寫完作業再說',3]]],
+['你今天的口頭禪？',[['走啦衝啊',0],['都可以啦',1],['你知道嗎我跟你說',2],['等等我先確認',3]]],
+['想要一個超能力？',[['無限體力',0],['隨時暫停時間',1],['讀懂人心',2],['過目不忘',3]]]];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+async function share(text){
+  const url=location.href.split('#')[0];
+  try{if(navigator.share){await navigator.share({text:text,url:url});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+'\n'+url);toast('已複製，貼給朋友吧')}catch(e){toast('請長按文字手動複製')}
+}
+let tab='today',qi=0,tal=[0,0,0,0],qs=[];
+function mkRes(name,tl){
+  const r=R(H(name+today));
+  let m=Math.max(...tl),c=tl.map((v,i)=>v===m?i:-1).filter(i=>i>=0);
+  const ax=c[Math.floor(r()*c.length)],id=ax*3+Math.floor(r()*3);
+  const st=[0,1,2,3].map(i=>Math.min(99,Math.round(38+tl[i]*9+r()*30)));
+  const cl=Math.floor(r()*CL.length);
+  return{id:id,st:st,cl:cl,ms:Math.floor(r()*MS.length),lk:1+Math.floor(r()*99)};
+}
+function card(name,x){
+  const a=AR[x.id],h=CL[x.cl][1],n=['心情','專注','社交電量','幸運'];
+  return '<div class="post"><div class="ph"><div class="av"><i>'+esc([...name][0]||'?')+'</i></div><div><b>'+esc(name)+'</b><div style="font-size:12px;color:var(--mut)">今日氣場</div></div></div><div class="card" style="background:hsl('+h+' 90% 72%)">'+
+  '<div class="d">'+new Date().toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'long'})+'　'+esc(name)+' 的今日氣場</div>'+
+  '<div class="em">'+a[1]+'</div><h2>'+a[0]+'</h2><p class="ln">'+a[2]+'</p>'+
+  x.st.map((v,i)=>'<div class="bar"><span>'+n[i]+'</span><div><i style="width:'+v+'%"></i></div><em>'+v+'</em></div>').join('')+
+  '<div class="ms">幸運色：'+CL[x.cl][0]+'　幸運數字：'+x.lk+'<br>今日小任務：'+MS[x.ms]+'</div>'+
+  '<div class="ft">氣場日報</div></div><div class="cap"><b>'+esc(name)+'</b> 今天是「'+a[0]+'」'+a[1]+'</div></div>';
+}
+function render(){
+  const v=$('#v');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  $('#sk').textContent='🔥 '+D.streak+' 天';
+  if(tab==='today')return rToday(v);
+  if(tab==='pair')return rPair(v);
+  rDex(v);
+}
+function rToday(v){
+  if(!D.name){
+    v.innerHTML='<h1>欸，你今天<br>是哪一型？</h1><p class="s">四題，不用一分鐘。每天抽到的都不一樣。</p><input id="nm" maxlength="12" placeholder="你的暱稱" autocomplete="off"><button class="btn" id="go">開始測驗</button>';
+    $('#go').onclick=()=>{const n=$('#nm').value.trim();if(!n){toast('先輸入暱稱');return}D.name=n;sv();render()};
+    return;
+  }
+  if(D.today&&D.today.day===today){
+    const x=D.today.res;
+    v.innerHTML=card(D.name,x)+'<button class="btn" style="margin-top:14px" id="sh">分享今天的我</button><button class="btn g" id="pc">去跟朋友算默契</button><p class="s" style="text-align:center;margin-top:12px">明天會換一張。</p>';
+    $('#sh').onclick=()=>share('我今天是「'+AR[x.id][0]+'」'+AR[x.id][1]+'\n'+AR[x.id][2]+'\n你呢？來測：');
+    $('#pc').onclick=()=>{tab='pair';render()};
+    return;
+  }
+  if(qi===0&&!qs.length){const r=R(H(today)),idx=[0,1,2,3,4,5].sort(()=>r()-.5);qs=idx.slice(0,4)}
+  const q=Q[qs[qi]];
+  v.innerHTML='<div class="seg">'+[0,1,2,3].map(i=>'<i class="'+(i<=qi?'on':'')+'"></i>').join('')+'</div><h1 style="font-size:24px;margin-top:4px">'+q[0]+'</h1><p class="s">第 '+(qi+1)+' 題，共 4 題</p>'+
+   q[1].map((o,i)=>'<button class="opt" data-i="'+i+'">'+o[0]+'</button>').join('');
+  v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    tal[q[1][b.dataset.i][1]]++;qi++;
+    if(qi<4)return render();
+    const x=mkRes(D.name,tal);
+    D.today={day:today,res:x};
+    D.streak=D.last===today?D.streak:(D.last===yest?D.streak+1:1);D.last=today;
+    if(!D.col.includes(x.id))D.col.push(x.id);
+    sv();qi=0;tal=[0,0,0,0];qs=[];render();
+  });
+}
+function rPair(v){
+  v.innerHTML='<h1 style="font-size:26px">跟誰最有默契？</h1><p class="s">輸入兩個名字。朋友輸一樣的，分數就會一樣。明天又會重算。</p><input id="a" maxlength="12" placeholder="你的名字" value="'+esc(D.name||'')+'"><input id="b" maxlength="12" placeholder="朋友的名字"><button class="btn" id="calc">算默契</button><div id="out" style="margin-top:18px"></div>';
+  $('#calc').onclick=()=>{
+    const a=$('#a').value.trim(),b=$('#b').value.trim();
+    if(!a||!b){toast('兩個名字都要填');return}
+    const s=H([a,b].sort().join('|')+today)%61+40;
+    const t=s>=90?['根本同一個腦袋','💞']:s>=75?['聊天不會冷場','🔥']:s>=60?['再聊久一點會更熟','🌱']:['個性不一樣，剛好互補','🧩'];
+    $('#out').innerHTML='<div class="card" style="text-align:center;background:hsl('+(s*3)+' 90% 72%)"><div class="d">'+esc(a)+' 和 '+esc(b)+'</div><div class="big">'+s+'%</div><h2>'+t[1]+' '+t[0]+'</h2><div class="ft">氣場日報</div></div><button class="btn" style="margin-top:14px" id="sp">分享給 '+esc(b)+'</button>';
+    $('#sp').onclick=()=>share(a+' 和 '+b+' 今天的默契是 '+s+'%'+t[1]+'「'+t[0]+'」\n輸入同樣的名字，你的結果會一樣：');
+  };
+}
+function rDex(v){
+  v.innerHTML='<h1 style="font-size:26px">角色圖鑑</h1><p class="s">收集了 '+D.col.length+' / 12，每天測一次，慢慢集。</p><div class="grid">'+
+   AR.map((a,i)=>D.col.includes(i)?'<div class="cell"><b>'+a[1]+'</b>'+a[0]+'</div>':'<div class="cell off"><b>❓</b>未解鎖</div>').join('')+'</div>'+
+   (D.name?'<button class="btn g" id="rn" style="margin-top:20px">更改暱稱</button>':'');
+  const r=$('#rn');if(r)r.onclick=()=>{D.name='';sv();tab='today';render()};
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+render();
+</script>
+</body>
+</html>
